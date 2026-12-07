@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thirty – 7 lists, 30 seconds each</title>
+<meta name="claude:search" content="Thirty is a daily word game. Every day you get seven categories, such as animals, fruits or European countries, and 30 seconds each to name as many things as you can. Rarer answers score more points. You get a daily score, a streak and a shareable emoji result. The archive of past days and an Infinity theme can be unlocked. Similar to Sporcle and Categories.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ee;--fg:#1c1c22;--mut:#6c6c76;--line:#d4d0c6;--card:#fff;--acc:#e8590c;--t1:#8a8a94;--t2:#3d8bd9;--t3:#8a4fd8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141418;--fg:#f1efe9;--mut:#9b9ba6;--line:#34343c;--card:#212128;--acc:#ff8a4c;--t1:#a0a0ab;--t2:#5ea4ee;--t3:#b68cf5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141418;--fg:#f1efe9;--mut:#9b9ba6;--line:#34343c;--card:#212128;--acc:#ff8a4c;--t1:#a0a0ab;--t2:#5ea4ee;--t3:#b68cf5;color-scheme:dark}
+body.inf{--bg:#05051a;--fg:#eaf0ff;--mut:#9fb0ee;--line:#2b2f77;--card:#0d0f33;--acc:#7df9ff;--t1:#8f9be0;--t2:#7df9ff;--t3:#ff9bf0;color-scheme:dark;background:radial-gradient(ellipse at 20% 10%,#2a1b7a 0,transparent 50%),radial-gradient(ellipse at 80% 90%,#0b4a7a 0,transparent 50%),#05051a}
+body.inf::before{content:"∞";position:fixed;inset:0;display:grid;place-items:center;font-size:60vmin;color:#7df9ff;opacity:.06;pointer-events:none;animation:sp 40s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+header{width:100%;max-width:480px;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);position:relative;z-index:1}
+h1{margin:0;font-size:1.5rem;font-weight:800}h1 span{color:var(--acc)}
+.sub{font-size:.75rem;color:var(--mut)}
+.ib{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600}
+main{width:100%;max-width:480px;padding:16px;position:relative;z-index:1}
+.big{font-size:2.6rem;font-weight:800;line-height:1.1;margin:8px 0}
+.muted{color:var(--mut);line-height:1.5}
+.q{font-size:1.45rem;font-weight:800;line-height:1.25;margin:12px 0 10px}
+.top{display:flex;justify-content:space-between;font-weight:700;color:var(--mut)}
+.tl{font-size:1.5rem;color:var(--fg)}
+.tb{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.tb i{display:block;height:100%;width:100%;background:var(--acc)}
+.tb.lo i{background:#d63b3b}
+input{width:100%;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:1.1rem}
+input:focus{outline:0;border-color:var(--acc)}
+.sh{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sc{display:flex;justify-content:space-between;margin:10px 2px;font-weight:700}
+#chips{display:flex;flex-wrap:wrap;gap:6px;max-height:36vh;overflow:auto}
+.chip{padding:6px 10px;border-radius:20px;border:2px solid;font-weight:600;font-size:.95rem;animation:pop .2s}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.p1{border-color:var(--t1);color:var(--t1)}.p2{border-color:var(--t2);color:var(--t2)}.p3{border-color:var(--t3);color:var(--t3);background:color-mix(in srgb,var(--t3) 15%,transparent)}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:1.05rem;margin-top:12px;display:block;text-align:center;text-decoration:none}
+body.inf .btn{color:#05051a}
+.btn.g{background:none;color:var(--fg);border:1px solid var(--line)}
+.rv{text-align:center;padding:8px 0}.pts{font-size:4rem;font-weight:800;color:var(--acc)}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}.dots b{width:22px;height:8px;border-radius:5px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}.row span{color:var(--mut)}
+#toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#toast.on{opacity:1}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#modal.on{display:flex}
+.card{background:var(--card);color:var(--fg);border-radius:16px;padding:20px;width:100%;max-width:400px;max-height:88vh;overflow:auto}
+.card h2{margin:0 0 6px;font-size:1.25rem}.card p{color:var(--mut);margin:6px 0;line-height:1.45;font-size:.92rem}
+.d{display:flex;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:none;width:100%;text-align:left;margin:6px 0}
+.price{font-size:2rem;font-weight:800}
+pre{background:var(--bg);padding:10px;border-radius:8px;white-space:pre-wrap;user-select:all}
+.pb{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}.pb i{display:block;height:100%;background:var(--acc)}
+body{--bg:#fff5e6;--fg:#2a1f4d;--mut:#6d5f8f;--line:#f0d6c4;--card:#fffaf2;--acc:#ff5d8f;background:linear-gradient(160deg,#ffe6a7,#ffc4d6 45%,#c9d9ff,#ffe6a7);background-size:300% 300%;animation:bg 18s ease infinite}
+@media (prefers-color-scheme:dark){body:not(.inf){--bg:#1b1240;--fg:#f4eeff;--mut:#bfb0ee;--line:#46378a;--card:#2a1d5f;--acc:#ff7eb3;background:linear-gradient(160deg,#2b1055,#7a1f6e 50%,#0f4c81,#2b1055);background-size:300% 300%;animation:bg 18s ease infinite}}
+@keyframes bg{50%{background-position:100% 100%}}
+header{background:rgba(255,255,255,.3);backdrop-filter:blur(8px)}
+@media (prefers-color-scheme:dark){header{background:rgba(0,0,0,.25)}}
+h1{font-size:1.9rem;background:linear-gradient(90deg,#ff5d8f,#ff9a3c,#8a5cff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:bob 3s ease-in-out infinite}
+h1 span{color:transparent}
+@keyframes bob{50%{transform:rotate(-2deg) scale(1.04)}}
+.ib{background:var(--card);border:0;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.btn{background:linear-gradient(135deg,#ff5d8f,#ff9a3c);box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.btn.g{background:var(--card);color:var(--fg);border:0;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+body.inf .btn{background:linear-gradient(135deg,#7df9ff,#ff9bf0)}
+.big{background:linear-gradient(90deg,#ff5d8f,#ff9a3c,#8a5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.q{font-size:1.6rem}.qe{font-size:2.4rem;display:block;animation:bob 2.5s ease-in-out infinite}
+.tl{font-size:2.1rem}
+.tb{height:14px;border-radius:9px;background:rgba(0,0,0,.12)}
+.tb i{background:linear-gradient(90deg,#22d3a5,#7c5cff);border-radius:9px}
+.tb.lo i{background:linear-gradient(90deg,#ff5d5d,#ff9a3c);animation:pl .6s infinite}
+@keyframes pl{50%{opacity:.6}}
+input{border:3px solid #fff;border-radius:16px;font-size:1.2rem;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+input:focus{border-color:var(--acc)}
+.chip.p1,.chip.p2,.chip.p3{border:0;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15);font-weight:700}
+.chip.p1{background:linear-gradient(135deg,#36d1dc,#5b86e5)}
+.chip.p2{background:linear-gradient(135deg,#f6a93b,#f2644f)}
+.chip.p3{background:linear-gradient(135deg,#f093fb,#8a5cff);animation:pop .2s,gl 1.2s ease-in-out 3}
+@keyframes gl{50%{box-shadow:0 0 16px #f093fb}}
+.sug{width:100%;margin-top:8px;padding:12px 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#ffe066,#ffb36b);color:#3a2a00;font-weight:700;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.15);animation:pop .2s}
+.bubs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0}
+.bub{font-size:2rem;width:54px;height:54px;display:grid;place-items:center;background:var(--card);border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+.msg{font-size:1.7rem;font-weight:800}
+.row{background:var(--card);border-radius:14px;padding:10px 14px;margin:8px 0;border:0}.row b{font-size:1.3rem}
+.dots span{font-size:1.7rem}
+#wbar{width:100%;max-width:480px;padding:10px 16px 0;position:relative;z-index:1}
+.wb{width:100%;border:0;border-radius:16px;background:var(--card);padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.1);display:flex;flex-wrap:wrap;justify-content:space-between;font-weight:700;color:var(--fg)}
+.wbt{flex-basis:100%;height:8px;border-radius:6px;background:var(--line);margin-top:8px;overflow:hidden}.wbt i{display:block;height:100%;background:linear-gradient(90deg,#ff5d8f,#ff9a3c);transition:width .4s}
+.wn{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;margin:6px 0;background:var(--bg)}
+.wn.cur{outline:3px solid var(--acc)}.wn.lock{opacity:.55}.we{font-size:1.7rem}.wn small{display:block;color:var(--mut)}
+.av{margin-left:auto;font-size:1.6rem;animation:bob 1.5s ease-in-out infinite}
+body.w0:not(.inf),body.w1:not(.inf),body.w2:not(.inf),body.w3:not(.inf),body.w4:not(.inf),body.w5:not(.inf),body.w6:not(.inf),body.w7:not(.inf){--fg:#2a1f4d;--mut:#5d4f80;--card:#fffaf2;--line:#f0d6c4;--bg:#fff5e6}
+body.w8:not(.inf),body.w9:not(.inf){--fg:#f4eeff;--mut:#bfb0ee;--card:#2a1d5f;--line:#46378a;--bg:#1b1240}
+body.w0:not(.inf){background:linear-gradient(160deg,#d4fc79,#96e6a1,#a8edea,#d4fc79);background-size:300% 300%}
+body.w1:not(.inf){background:linear-gradient(160deg,#a8e063,#56ab2f 50%,#9be15d,#a8e063);background-size:300% 300%}
+body.w2:not(.inf){background:linear-gradient(160deg,#ffecd2,#fcb69f 50%,#89f7fe,#ffecd2);background-size:300% 300%}
+body.w3:not(.inf){background:linear-gradient(160deg,#f6d365,#fda085 55%,#ffecd2,#f6d365);background-size:300% 300%}
+body.w4:not(.inf){background:linear-gradient(160deg,#cfd9df,#a1c4fd 55%,#e2ebf0,#cfd9df);background-size:300% 300%}
+body.w5:not(.inf){background:linear-gradient(160deg,#4facfe,#00f2fe 55%,#43e97b,#4facfe);background-size:300% 300%}
+body.w6:not(.inf){background:linear-gradient(160deg,#38ef7d,#11998e 55%,#b2fefa,#38ef7d);background-size:300% 300%}
+body.w7:not(.inf){background:linear-gradient(160deg,#feb47b,#ff7e5f 55%,#ffd1a9,#feb47b);background-size:300% 300%}
+body.w8:not(.inf){background:linear-gradient(160deg,#0f0c29,#302b63 55%,#24243e,#0f0c29);background-size:300% 300%}
+body.w9:not(.inf){background:linear-gradient(160deg,#1a002e,#4a00e0 50%,#00d4ff,#1a002e);background-size:300% 300%}
+.cf{position:fixed;top:35vh;font-size:1.7rem;pointer-events:none;z-index:40;animation:cf 1.5s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),55vh) rotate(360deg);opacity:0}}
+#bgfx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fl{position:absolute;left:var(--x);bottom:-12vh;font-size:var(--s);opacity:.5;animation:rise var(--d) linear var(--dl) infinite}
+.fl.fall{bottom:auto;top:-12vh;animation-name:fall}
+@keyframes rise{to{transform:translate(var(--sx),-125vh) rotate(var(--r))}}
+@keyframes fall{to{transform:translate(var(--sx),125vh) rotate(var(--r))}}
+#sky{position:absolute;top:calc(env(safe-area-inset-top,0px) + 70px);right:6vw;font-size:4.5rem;opacity:.9;animation:sun 8s ease-in-out infinite}
+@keyframes sun{50%{transform:translateY(14px) scale(1.07) rotate(8deg)}}
+#scene{position:absolute;left:0;bottom:env(safe-area-inset-bottom,0px);font-size:2.8rem;line-height:1;white-space:nowrap;opacity:.55;letter-spacing:.12em;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(-30px)}}
+</style>
+</head>
+<body>
+<div id="bgfx"><span id="sky"></span><div id="scene"></div></div>
+<header>
+  <div><h1>THIR<span>TY</span></h1><div class="sub" id="sub"></div></div>
+  <div><button class="ib" id="bw">🗺️</button> <button class="ib" id="ba">Archive</button> <button class="ib" id="bi">∞</button></div>
+</header>
+<div id="wbar"></div><main id="app"></main>
+<div id="toast"></div>
+<div id="modal"><div class="card" id="card"></div></div>
+<script>
+/* === OWNER SETTINGS === */
+const PAY_URL="";            // Your payment link for €5 (Stripe Payment Link, Mollie, PayPal.me...)
+const CODES=["DEMO-1234"];   // Unlock codes you hand out after payment. Replace before launch!
+const PRICE="€5";
+/* ====================== */
+/* Answers run from most obvious to rarest. "/" separates alternative spellings. */
+const POOL=[
+["countries in Europe","France,Germany,Italy,Spain,United Kingdom/UK/England/Britain,Netherlands/Holland,Belgium,Switzerland,Austria,Sweden,Norway,Denmark,Finland,Poland,Portugal,Greece,Ireland,Czech Republic/Czechia,Hungary,Romania,Bulgaria,Croatia,Serbia,Slovakia,Slovenia,Ukraine,Estonia,Latvia,Lithuania,Iceland,Luxembourg,Albania,Malta,Cyprus,Montenegro,North Macedonia,Moldova,Belarus,Monaco,Liechtenstein,San Marino,Andorra,Bosnia/Bosnia and Herzegovina,Kosovo"],
+["animals","dog,cat,horse,cow,pig,sheep,chicken,elephant,lion,tiger,bear,monkey,giraffe,zebra,rabbit,wolf,fox,deer,dolphin,whale,shark,eagle,snake,frog,turtle,kangaroo,penguin,gorilla,hippo/hippopotamus,rhino/rhinoceros,camel,squirrel,owl,otter,sloth,platypus,aardvark,pangolin,okapi,axolotl,narwhal,tapir"],
+["fruits","apple,banana,orange,grape,strawberry,pear,peach,cherry,lemon,watermelon,pineapple,mango,blueberry,raspberry,kiwi,plum,lime,coconut,apricot,pomegranate,grapefruit,melon,papaya,fig,blackberry,cranberry,passion fruit,lychee,guava,tangerine,nectarine,date,persimmon,dragon fruit,star fruit,mulberry,quince,gooseberry,durian,jackfruit,rambutan,kumquat"],
+["things in a kitchen","fridge/refrigerator,oven,stove,sink,microwave,knife,fork,spoon,plate,bowl,cup,pan,pot,kettle,toaster,dishwasher,blender,cutting board/chopping board,whisk,spatula,ladle,colander,grater,mug,tongs,peeler,rolling pin,oven mitt,freezer,cupboard,counter,tea towel,measuring cup,can opener,corkscrew,sieve,mortar,apron,timer,garlic press,mandoline,ice tray"],
+["musical instruments","guitar,piano,drums,violin,trumpet,flute,saxophone,cello,bass,harp,clarinet,trombone,ukulele,banjo,accordion,keyboard,organ,tuba,oboe,harmonica,xylophone,bagpipes,tambourine,triangle,bassoon,mandolin,french horn,cymbals,viola,recorder,synthesizer,sitar,didgeridoo,maracas,cowbell,glockenspiel,theremin,lute,harpsichord,kazoo,bongos"],
+["sports","football/soccer,basketball,tennis,baseball,golf,swimming,rugby,cricket,hockey,volleyball,boxing,skiing,running,cycling,gymnastics,badminton,surfing,skateboarding,wrestling,karate,judo,archery,fencing,rowing,sailing,snowboarding,ice hockey,table tennis,handball,darts,bowling,climbing,diving,polo,squash,curling,lacrosse,triathlon,javelin,biathlon,skeleton,pole vault"],
+["colors","red,blue,green,yellow,orange,purple,pink,black,white,brown,grey/gray,turquoise,gold,silver,beige,violet,navy,maroon,teal,cyan,magenta,lavender,indigo,crimson,olive,coral,lime,peach,mint,cream,ivory,tan,khaki,burgundy,salmon,scarlet,amber,aquamarine,mauve,ochre,vermilion,cerulean"],
+["vegetables","carrot,potato,tomato,onion,lettuce,cucumber,broccoli,pepper,spinach,corn,peas,cauliflower,cabbage,celery,garlic,mushroom,zucchini/courgette,pumpkin,beans,asparagus,eggplant/aubergine,radish,beetroot,leek,kale,sweet potato,turnip,parsnip,artichoke,brussels sprouts,squash,fennel,okra,celeriac,rhubarb,watercress,kohlrabi,bok choy,swede,chard,endive,salsify"],
+["famous cities","London,Paris,New York,Tokyo,Rome,Berlin,Madrid,Sydney,Los Angeles,Moscow,Beijing,Dubai,Amsterdam,Barcelona,Chicago,Istanbul,Cairo,Mumbai,Toronto,Vienna,Prague,Singapore,Bangkok,Seoul,Rio/Rio de Janeiro,Buenos Aires,Mexico City,Lisbon,Athens,Dublin,Edinburgh,Venice,Florence,Budapest,Copenhagen,Stockholm,Oslo,Helsinki,Reykjavik,Marrakech,Nairobi,Lima,Havana,Kyoto,Hanoi"],
+["things with wheels","car,bike/bicycle,bus,truck/lorry,train,motorcycle,scooter,skateboard,wheelbarrow,tractor,trolley,wheelchair,roller skates,stroller/pram,cart,tank,plane/airplane,ambulance,segway,unicycle,tricycle,go-kart,forklift,golf cart,rickshaw,tram,suitcase,office chair,shopping cart,hoverboard,lawnmower,chariot,wagon,caravan,rollerblades,bulldozer"],
+["things that are cold","ice,snow,freezer,fridge,winter,ice cream,iceberg,glacier,arctic,antarctica,penguin,polar bear,igloo,frost,hail,sleet,blizzard,ice cube,popsicle,slush,north pole,snowman,icicle,tundra,frozen yogurt,sorbet,liquid nitrogen,siberia,dry ice,permafrost,ice rink,sled,yeti"],
+["famous scientists","Einstein,Newton,Darwin,Curie,Galileo,Tesla,Hawking,Edison,Pasteur,Faraday,Bohr,Feynman,Copernicus,Kepler,Mendel,Franklin,Archimedes,Aristotle,Maxwell,Planck,Turing,Lovelace,Fleming,Hubble,Sagan,Pythagoras,Heisenberg,Schrodinger,Dirac,Rutherford,Mendeleev,Hooke,Lavoisier,Linnaeus,Hippocrates,Euclid,Gauss,Euler,Boyle,Volta,Ampere,Ohm,Fermi,Oppenheimer"],
+["candy and sweets","chocolate,gummy bears,lollipop,candy cane,jelly beans,licorice,marshmallow,toffee,fudge,caramel,bubble gum,mints,sherbet,nougat,truffle,marzipan,Skittles,M&Ms,Snickers,Twix,KitKat,Mars,Haribo,Smarties,Starburst,Oreo,Reeses,Twizzlers,Jolly Rancher,Toblerone,Milka,Lindt,Ferrero Rocher,Werthers,Mentos,Tic Tac,Cadbury,Hersheys"],
+["things at the beach","sand,sea/ocean,waves,shell/seashell,towel,umbrella/parasol,sunscreen,surfboard,seagull,crab,bucket,spade,sandcastle,lifeguard,pebbles,seaweed,starfish,jellyfish,flip flops,sunglasses,boat,pier,dunes,rock pool,lighthouse,cooler,kite,beach ball,driftwood,deckchair,sunbed,bikini,snorkel,tide,coconut,hermit crab,shipwreck,sea glass"]
+].map(([q,a],i)=>({q,e:["🇪🇺","🐘","🍓","🍳","🎸","⚽","🎨","🥕","🏙️","🛞","🧊","🔬","🍬","🏖️"][i],a:a.split(",").map(x=>x.split("/"))}));
+const SQ=["⬛","🟦","🟩","🟪","🟨"],SECS=30,NQ=7,LAUNCH=Date.UTC(2026,11,7);
+const T0=new Date(),TODAY=Math.floor((Date.UTC(T0.getFullYear(),T0.getMonth(),T0.getDate())-LAUNCH)/864e5);
+const $=id=>document.getElementById(id),K="thirty:";
+let res={},paid=false,theme=false,day=TODAY,qs=[],S=null,tm=null;
+try{res=JSON.parse(localStorage.getItem(K+"res")||"{}");paid=localStorage.getItem(K+"paid")==="1";theme=localStorage.getItem(K+"theme")==="1"}catch(e){}
+function save(){try{localStorage.setItem(K+"res",JSON.stringify(res));localStorage.setItem(K+"paid",paid?"1":"0");localStorage.setItem(K+"theme",theme?"1":"0")}catch(e){}}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pick(d){const r=rng(d*131+7),ix=POOL.map((_,i)=>i);for(let i=ix.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}return ix.slice(0,NQ).map(i=>POOL[i])}
+function norm(s){let n=s.toLowerCase().trim().replace(/^the\s+/,"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");if(n.length>3&&n.endsWith("s"))n=n.slice(0,-1);return n}
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return m[a.length][b.length]}
+function find(list,s){const n=norm(s);if(!n)return -1;
+ for(let i=0;i<list.length;i++)if(list[i].some(x=>norm(x)===n))return i;
+ return -1}
+function suggest(list,s,got){const n=norm(s);if(n.length<3)return -1;const lim=n.length>=7?2:1;let best=-1,bd=9;
+ for(let i=0;i<list.length;i++){if(got.has(i))continue;for(const x of list[i]){const y=norm(x),d=lev(y,n);if(d<=lim&&d<bd){bd=d;best=i}}}
+ return best}
+function boom(){const E=["✨","🎉","⭐","💥","🌟","🎊"];for(let k=0;k<16;k++){const s=document.createElement("span");s.className="cf";s.textContent=E[k%E.length];s.style.left=(8+Math.random()*84)+"vw";s.style.setProperty("--dx",(Math.random()*160-80)+"px");s.style.animationDelay=Math.random()*.25+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),1900)}}
+function tier(list,i){const p=i/(list.length-1);return p<.34?1:p<.67?2:3}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1500)}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+const isDone=d=>res[d]&&res[d].done;
+function allDone(){for(let d=0;d<=TODAY;d++)if(!isDone(d))return false;return true}
+const infOK=()=>paid&&allDone();
+function applyTheme(){document.body.classList.toggle("inf",theme&&infOK())}
+const total=d=>res[d].q.reduce((a,b)=>a+b.p,0);
+function start(d){
+ day=d;qs=pick(d);clearInterval(tm);
+ S=res[d]||{q:[],started:false,done:false};
+ $("sub").textContent=(d===TODAY?"Today":"Archive")+" · no. "+(d+1);
+ if(S.done)return final();
+ if(!S.started)return intro();
+ ask();
+}
+function intro(){
+ $("app").innerHTML='<div class="big">7 lists.<br>30 seconds each.</div><p class="muted">Each round gives you a category. Name as many things in it as you can before the clock runs out. Obvious answers score 1 point, less obvious ones 2, and the rare finds 3. Spelling doesn’t need to be perfect.</p><button class="btn" id="go">Start</button>';
+ $("go").onclick=()=>{S.started=true;res[day]=S;save();ask()};
+}
+function ask(){
+ const qi=S.q.length,Q=qs[qi],got=new Set(),words=[];let pts=0,fin=false;
+ const end=performance.now()+SECS*1000;
+ $("app").innerHTML='<div class="top"><span>List '+(qi+1)+'/'+NQ+'</span><span class="tl" id="tl">'+SECS+'</span></div><div class="tb" id="tb"><i id="bar"></i></div><div class="q">Name '+Q.q+'</div><input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="send" placeholder="Type and press enter"><div class="sc"><span id="cn">0 found</span><span id="pt">0 pts</span></div><div id="chips"></div>';
+ const inp=$("in");inp.focus();
+ inp.onkeydown=e=>{
+  if(e.key!=="Enter"||fin)return;
+  const v=inp.value;inp.value="";if(!v.trim())return;
+  const i=find(Q.a,v);
+  if(i<0){inp.classList.remove("sh");void inp.offsetWidth;inp.classList.add("sh");return}
+  if(got.has(i)){toast("Already said");return}
+  got.add(i);const t=tier(Q.a,i);pts+=t;words.push(v.trim());
+  const c=document.createElement("span");c.className="chip p"+t;c.textContent=Q.a[i][0]+" +"+t;$("chips").prepend(c);
+  $("cn").textContent=got.size+" found";$("pt").textContent=pts+" pts";
+ };
+ tm=setInterval(()=>{const l=Math.max(0,end-performance.now());$("bar").style.width=(l/SECS/10)+"%";$("tl").textContent=Math.ceil(l/1000);if(l<6000)$("tb").classList.add("lo");
+  if(l<=0){fin=true;clearInterval(tm);inp.blur();S.q.push({p:pts,f:got.size,n:Q.a.length});res[day]=S;save();reveal(Q,got,pts)}},100);
+}
+function reveal(Q,got,pts){
+ const last=S.q.length===NQ;
+ const missed=Q.a.map((a,i)=>[a[0],i]).filter(x=>!got.has(x[1])).slice(-8).map(x=>x[0]);
+ let h='<div class="top"><span>List '+S.q.length+'/'+NQ+'</span><span>Total '+total(day)+'</span></div><div class="q">Name '+Q.q+'</div><div class="rv"><div class="muted">Time’s up!</div><div class="pts">+'+pts+'</div><p class="muted">You named '+got.size+' of '+Q.a.length+'.</p></div>';
+ if(missed.length)h+='<p class="muted"><b>Rare ones you missed:</b> '+esc(missed.join(", "))+'</p>';
+ h+='<button class="btn" id="nx">'+(last?"See your score":"Next list")+'</button>';
+ $("app").innerHTML=h;
+ $("nx").onclick=()=>{if(last){S.done=true;res[day]=S;save();applyTheme();final();if(infOK()&&!theme&&day===TODAY){theme=true;save();applyTheme();toast("∞ Infinity theme unlocked!")}}else ask()};
+}
+function streak(){let s=0,d=TODAY;if(!isDone(d))d--;while(d>=0&&isDone(d)){s++;d--}return s}
+function rank(n){return n<60?"Rookie":n<120?"Regular":n<180?"Pro":n<240?"Master":"Legend"}
+function emo(p){return SQ[p<5?0:p<15?1:p<25?2:p<40?3:4]}
+function final(){
+ const n=total(day),Q=pick(day),st=streak();
+ let h='<div class="muted">Your score</div><div class="big">'+n+'</div><div class="muted"><b>'+rank(n)+'</b> · streak '+st+' day'+(st===1?"":"s")+'</div><div class="dots">'+S.q.map(q=>'<span>'+emo(q.p)+'</span>').join("")+'</div>';
+ S.q.forEach((q,i)=>{h+='<div class="row"><span>'+Q[i].q+'<br><small>'+q.f+' of '+q.n+'</small></span><b>'+q.p+'</b></div>'});
+ h+='<button class="btn" id="sh">Share your result</button>';
+ if(day!==TODAY)h+='<button class="btn g" id="td">Back to today</button>';
+ $("app").innerHTML=h;$("sh").onclick=share;if($("td"))$("td").onclick=()=>start(TODAY);
+}
+async function share(){
+ const t="Thirty #"+(day+1)+" · "+total(day)+" pts\n"+S.q.map(q=>emo(q.p)).join("")+"\n"+location.href.split("#")[0];
+ try{if(navigator.share){await navigator.share({text:t});return}}catch(e){}
+ try{await navigator.clipboard.writeText(t);toast("Copied!");return}catch(e){}
+ card('<h2>Copy your result</h2><pre>'+esc(t)+'</pre><button class="btn g" id="x">Close</button>');
+}
+function card(h){$("card").innerHTML=h;$("modal").classList.add("on");const x=$("x");if(x)x.onclick=close}
+function close(){$("modal").classList.remove("on")}
+$("modal").onclick=e=>{if(e.target.id==="modal")close()};
+function archive(){
+ card('<h2>Archive</h2><p>'+(paid?"Everything is unlocked.":"Play every past day for a one-time "+PRICE+".")+'</p><div id="dl"></div>'+(paid?"":'<button class="btn" id="up">Unlock for '+PRICE+'</button>')+'<button class="btn g" id="x">Close</button>');
+ for(let d=TODAY;d>=0;d--){const b=document.createElement("button");b.className="d";const lock=d<TODAY&&!paid;
+  b.innerHTML="<b>No. "+(d+1)+(d===TODAY?" (today)":"")+"</b><span>"+(lock?"🔒":isDone(d)?total(d)+" pts":"–")+"</span>";
+  b.onclick=()=>{if(lock)pay();else{close();start(d)}};$("dl").appendChild(b)}
+ if($("up"))$("up").onclick=pay;
+}
+function pay(){
+ card('<h2>Unlock everything</h2><div class="price">'+PRICE+'</div><p>One-time payment. The full archive of past days, plus the <b>∞ Infinity theme</b> once you have played every day.</p>'+(PAY_URL?'<a class="btn" href="'+PAY_URL+'" target="_blank" rel="noopener">Pay '+PRICE+'</a>':'<p><i>The payment link hasn’t been set up by the creator yet.</i></p>')+'<p>After paying you receive a code:</p><input id="code" placeholder="Your code" autocomplete="off"><button class="btn" id="ok2">Unlock</button><button class="btn g" id="x">Close</button>');
+ $("ok2").onclick=()=>{if(CODES.includes($("code").value.trim().toUpperCase())){paid=true;save();close();applyTheme();toast("Unlocked! 🎉");archive()}else toast("Invalid code")};
+}
+$("ba").onclick=archive;
+$("bi").onclick=()=>{
+ if(infOK()){theme=!theme;save();applyTheme();toast(theme?"∞ Infinity theme on":"Default theme");return}
+ const n=Object.keys(res).filter(k=>+k<=TODAY&&res[k].done).length,tot=TODAY+1;
+ card('<h2>∞ Infinity theme</h2><p>A starry night with an endlessly rotating ∞. To unlock it:</p><p>'+(paid?"✓":"○")+' Archive unlocked ('+PRICE+')<br>'+(allDone()?"✓":"○")+' Every day played ('+n+'/'+tot+')</p><div class="pb"><i style="width:'+n/tot*100+'%"></i></div>'+(paid?"":'<button class="btn" id="up">Unlock for '+PRICE+'</button>')+'<button class="btn g" id="x">Close</button>');
+ if($("up"))$("up").onclick=pay;
+};
+/* v2 overrides: fun intro, typo suggestions, combos, confetti */
+function intro(){
+ $("app").innerHTML='<div class="big">7 lists.<br>30 seconds.<br>Go! 🚀</div><div class="bubs">'+qs.map(q=>'<span class="bub">'+q.e+'</span>').join("")+'</div><p class="muted">Name as many things in each category as you can. Obvious answers score 1 point, less obvious ones 2, rare finds 3. Five correct answers in a row trigger a 🔥 combo bonus. Made a typo? We’ll ask if you meant it.</p><button class="btn" id="go">Let’s play!</button>';
+ $("go").onclick=()=>{S.started=true;res[day]=S;save();ask()};
+}
+function ask(){
+ const qi=S.q.length,Q=qs[qi],got=new Set(),end=performance.now()+SECS*1000;let pts=0,fin=false,run=0,pend=-1;
+ $("app").innerHTML='<div class="top"><span>List '+(qi+1)+'/'+NQ+'</span><span class="tl" id="tl">'+SECS+'</span></div><div class="tb" id="tb"><i id="bar"></i></div><div class="q"><span class="qe">'+Q.e+'</span>Name '+Q.q+'</div><input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Type and press enter"><div id="sg"></div><div class="sc"><span id="cn">0 found</span><span id="pt">0 pts</span></div><div id="chips"></div>';
+ const inp=$("in"),sg=$("sg");inp.focus();
+ const add=i=>{got.add(i);const t=tier(Q.a,i);run++;pts+=t;let bonus="";
+  if(run%5===0){pts+=2;bonus=" 🔥";toast("🔥 Combo x"+run+"! +2 bonus")}
+  const c=document.createElement("span");c.className="chip p"+t;c.textContent=Q.a[i][0]+" +"+t+bonus;$("chips").prepend(c);
+  if(t===3)boom();$("cn").textContent=got.size+" found";$("pt").textContent=pts+" pts";wb(pts)};
+ const acc=()=>{if(pend<0)return;const i=pend;pend=-1;sg.innerHTML="";if(!got.has(i))add(i);inp.focus()};
+ inp.oninput=()=>{pend=-1;sg.innerHTML=""};
+ inp.onkeydown=e=>{
+  if(e.key!=="Enter"||fin)return;
+  const v=inp.value.trim();
+  if(!v){acc();return}
+  inp.value="";pend=-1;sg.innerHTML="";
+  const i=find(Q.a,v);
+  if(i>=0){if(got.has(i))toast("Already said");else add(i);return}
+  const j=suggest(Q.a,v,got);
+  if(j>=0){pend=j;sg.innerHTML='<button class="sug">🤔 Did you mean <b>'+esc(Q.a[j][0])+'</b>? Tap to add ✓</button>';sg.firstChild.onclick=acc;return}
+  run=0;inp.classList.remove("sh");void inp.offsetWidth;inp.classList.add("sh");
+ };
+ tm=setInterval(()=>{const l=Math.max(0,end-performance.now());$("bar").style.width=(l/SECS/10)+"%";$("tl").textContent=Math.ceil(l/1000);if(l<6000)$("tb").classList.add("lo");
+  if(l<=0){fin=true;clearInterval(tm);inp.blur();S.q.push({p:pts,f:got.size,n:Q.a.length});res[day]=S;save();reveal(Q,got,pts)}},100);
+}
+function reveal(Q,got,pts){
+ const last=S.q.length===NQ,msg=pts>=30?"🔥 Incredible!":pts>=15?"🎉 Nice one!":pts>=5?"👍 Not bad!":"😅 Tough one!";
+ const missed=Q.a.map((a,i)=>[a[0],i]).filter(x=>!got.has(x[1])).slice(-8).map(x=>x[0]);
+ let h='<div class="top"><span>List '+S.q.length+'/'+NQ+'</span><span>Total '+total(day)+'</span></div><div class="q"><span class="qe">'+Q.e+'</span>Name '+Q.q+'</div><div class="rv"><div class="msg">'+msg+'</div><div class="pts">+'+pts+'</div><p class="muted">You named '+got.size+' of '+Q.a.length+'.</p></div>';
+ if(missed.length)h+='<p class="muted"><b>Rare ones you missed:</b> '+esc(missed.join(", "))+'</p>';
+ h+='<button class="btn" id="nx">'+(last?"See your score 🏁":"Next list ➜")+'</button>';
+ $("app").innerHTML=h;wb(0);if(pts>=15)boom();
+ $("nx").onclick=()=>{if(last){S.done=true;res[day]=S;save();applyTheme();final();if(infOK()&&!theme&&day===TODAY){theme=true;save();applyTheme();toast("∞ Infinity theme unlocked!")}}else ask()};
+}
+function final(){
+ const n=total(day),Q=pick(day),st=streak(),r=rank(n),RK={Rookie:"🐣",Regular:"🚀",Pro:"⚡",Master:"👑",Legend:"🏆"};
+ let h='<div class="muted">Your score</div><div class="big">'+n+'</div><div class="msg">'+RK[r]+' '+r+'</div><p class="muted">🔥 Streak: '+st+' day'+(st===1?"":"s")+'</p><div class="dots">'+S.q.map(q=>'<span>'+emo(q.p)+'</span>').join("")+'</div>';
+ S.q.forEach((q,i)=>{h+='<div class="row"><span>'+Q[i].e+' '+Q[i].q+'<br><small>'+q.f+' of '+q.n+'</small></span><b>'+q.p+'</b></div>'});
+ h+='<button class="btn" id="sh">Share your result 📤</button>';
+ if(day!==TODAY)h+='<button class="btn g" id="td">Back to today</button>';
+ $("app").innerHTML=h;$("sh").onclick=share;if($("td"))$("td").onclick=()=>start(TODAY);wb(0);boom();
+}
+/* v3: many more answers per list (mid = inserted among the common ones, rare = appended) */
+const EX=[
+['Russia,Turkey,Scotland,Wales,Vatican City/Vatican,Georgia,Armenia,Azerbaijan','Northern Ireland,Gibraltar,Faroe Islands,Isle of Man,Jersey,Guernsey,Kazakhstan,Svalbard,Aland Islands,Transnistria,Abkhazia,Sealand'],
+['goat,duck,mouse,crocodile,cheetah,leopard,koala,parrot,seal,llama,donkey,hedgehog','wombat,quokka,capybara,manatee,meerkat,lemur,chameleon,armadillo,anteater,komodo dragon,numbat,saiga,fossa,aye-aye,binturong,pika,kakapo,dugong'],
+['clementine,mandarin,cantaloupe,honeydew,blackcurrant,redcurrant,elderberry,damson,satsuma,pomelo,plantain,avocado','loquat,tamarind,soursop,mangosteen,salak,jujube,feijoa,cherimoya,sapodilla,longan,breadfruit,ackee,medlar,bilberry,boysenberry,loganberry,physalis,yuzu'],
+['frying pan,saucepan,chopsticks,teapot,tray,jug,lid,wooden spoon,baking tray,scales,napkin,wok','zester,ricer,pestle,baster,skimmer,mezzaluna,pastry brush,egg slicer,salad spinner,trivet,cleaver,stand mixer,food processor,slow cooker,air fryer,pressure cooker,tagine'],
+['double bass,electric guitar,bass guitar,snare drum,bugle,cornet,piccolo,castanets,steel drum,pan flute/pan pipes,ocarina,tabla','oud,balalaika,dulcimer,zither,hurdy-gurdy,sousaphone,euphonium,shamisen,koto,erhu,djembe,kalimba,melodica,vibraphone,celesta,serpent,sackbut,bodhran,harmonium'],
+['american football,netball,softball,taekwondo,weightlifting,horse riding,skating/ice skating,sprinting,marathon,high jump,long jump,boules','kendo,sumo,pentathlon,decathlon,bobsled,luge,hammer throw,shot put,discus,water polo,synchronized swimming,kabaddi,sepak takraw,pickleball,hurling,bandy,petanque,parkour,orienteering,jai alai,caber toss'],
+['light blue,dark blue,light green,dark green,sky blue,royal blue,bronze,rose,lilac,charcoal,tangerine,lemon','chartreuse,periwinkle,fuchsia,taupe,sienna,umber,sepia,puce,cobalt,azure,carmine,viridian,cerise,mahogany,russet,saffron,celadon,ecru,mulberry,eggplant'],
+['chili,ginger,bean sprouts,runner beans,green beans,butternut squash,spring onion,shallot,sprouts,yam,cassava,chives','daikon,jicama,rutabaga,romanesco,fiddlehead,samphire,nettle,horseradish,burdock,taro,lotus root,mooli,cardoon,chicory,mizuna,pak choi,tatsoi,microgreens'],
+['San Francisco,Miami,Las Vegas,Washington,Boston,Shanghai,Hong Kong,Delhi,Johannesburg,Cape Town,Munich,Milan,Brussels,Zurich,Geneva','Krakow,Tallinn,Riga,Vilnius,Ljubljana,Zagreb,Sarajevo,Tbilisi,Baku,Tashkent,Samarkand,Ulaanbaatar,Kathmandu,Colombo,Addis Ababa,Dakar,Accra,Casablanca,Montevideo,Quito,La Paz,Valparaiso'],
+['taxi,van,jeep,minivan,limousine,fire engine,police car,racing car,school bus,roller coaster,cement mixer,monster truck','penny-farthing,handcart,gurney,rollator,pushchair,pallet jack,quad bike,dune buggy,steamroller,tuk-tuk,sulky,velocipede,landing gear,sewing machine,mining cart,ferris wheel,hamster wheel,pizza cutter'],
+['ice pack,ice lolly,snowflake,snowball,hockey rink,skiing,mountain,refrigerator,cold drink,milkshake,ice bath,frozen peas','frostbite,hypothermia,aurora,glacial lake,greenland,alaska,lapland,everest,mars,pluto,neptune,hoth,narnia,elsa,olaf,frosty,jack frost,absolute zero'],
+['da Vinci,Goodall,Attenborough,Nye,deGrasse Tyson,Salk,Jenner,Lister,Koch,Hertz,Kelvin,Watt','Noether,Ramanujan,Cavendish,Priestley,Dalton,Avogadro,Bunsen,Celsius,Fahrenheit,Joule,Tycho Brahe,Chandrasekhar,Rosalind Franklin,Hypatia,Avicenna/Ibn Sina,Al-Khwarizmi,Mary Anning,Barbara McClintock,Lise Meitner'],
+['Milky Way,Bounty,Maltesers,gummy worms,Sour Patch,Swedish Fish,Peeps,Nerds,Pez,Chupa Chups,Fruit Pastilles,wine gums','Turkish delight,halva,butterscotch,peppermint,gobstopper,jawbreaker,rock candy,candy floss/cotton candy,pralines,brittle,fizzy cola bottles,Dolly Mixture,Liquorice Allsorts,Sherbet Dip Dab,Fishermans Friend,Chewits,fruit salad'],
+['sun,swimsuit,hat,beach hut,shore,ice cream,picnic,paddleboard,bodyboard,inflatable,flag,bucket and spade','tide pool,sea urchin,sand dollar,barnacle,limpet,razor clam,kelp,bladderwrack,groyne,breakwater,rip current,sandbar,cuttlefish bone,message in a bottle,metal detector,windbreak,beach cabin']
+];
+POOL.forEach((p,i)=>{const[m,r]=EX[i].map(s=>s.split(',').map(x=>x.split('/')));p.a.splice(14,0,...m);p.a.push(...r)});
+/* v3: world progression */
+const WORLDS=[['Sunny Meadow','🌱',0],['Whisper Forest','🌲',100],['Coral Beach','🏝️',250],['Golden Desert','🏜️',500],['Misty Mountains','🏔️',850],['Deep Ocean','🌊',1300],['Wild Jungle','🌴',1900],['Fire Volcano','🌋',2600],['Starry Space','🚀',3500],['Infinity Realm','♾️',5000]];
+const SKY=['☀️','🌤️','🌞','🌞','🌥️','🌅','☀️','🌫️','🌙','♾️'];
+const SCN=['🌷🌱🌼🌳🌻🌱🌷🌼','🌲🌳🌲🌲🌳🍄🌲🌳','🌴🏖️🌴🐚🌴🦀🌴','🌵🏜️🌵🐪🌵🌵','🏔️⛰️🏔️🏔️⛰️','🌊🐠🌊🐙🌊🐋🌊','🌴🌿🌺🌴🦜🌿🌴','🌋🔥🌋🌋🔥','🪐🛸🌑🚀🪐','✨♾️✨♾️✨'];
+const PTS=[['☁️','🦋','🐝','🌼'],['🍃','🍂','🦉','🍄'],['🫧','🐚','☀️','🦀'],['💨','🌵','☀️','🦂'],['❄️','☁️','🦅','❄️'],['🫧','🐠','🐙','🐋'],['🍃','🦜','🐒','🌺'],['🔥','💥','✨','🔥'],['⭐','🪐','🌙','☄️'],['♾️','✨','💫','♾️']];
+const FALL=[1,3,4];
+function fx(i){
+ const bg=$('bgfx');bg.querySelectorAll('.fl').forEach(e=>e.remove());
+ $('sky').textContent=SKY[i];$('scene').textContent=SCN[i].repeat(3);
+ const r=Math.random;
+ for(let k=0;k<16;k++){
+  const s=document.createElement('span');s.className='fl'+(FALL.includes(i)?' fall':'');s.textContent=PTS[i][k%4];
+  s.style.cssText='--x:'+(r()*96)+'%;--s:'+(18+r()*30)+'px;--d:'+(14+r()*16)+'s;--dl:-'+(r()*24)+'s;--sx:'+(r()*160-80)+'px;--r:'+(r()*360-180)+'deg';
+  bg.appendChild(s);
+ }
+}
+let lastW=null;
+function base(){return Object.values(res).reduce((a,d)=>a+d.q.reduce((x,q)=>x+q.p,0),0)}
+function wi(xp){let k=0;WORLDS.forEach((w,j)=>{if(xp>=w[2])k=j});return k}
+function wb(extra){
+ const xp=base()+(extra||0),i=wi(xp),w=WORLDS[i],nx=WORLDS[i+1];
+ for(let k=0;k<WORLDS.length;k++)document.body.classList.remove('w'+k);
+ document.body.classList.add('w'+i);
+ const pct=nx?(xp-w[2])/(nx[2]-w[2])*100:100;
+ $('wbar').innerHTML='<button class="wb"><span>'+w[1]+' '+w[0]+'</span><span>'+xp+(nx?' / '+nx[2]:'')+' pts</span><div class="wbt"><i style="width:'+pct+'%"></i></div></button>';
+ if(lastW!==null&&i>lastW){boom();toast(w[1]+' New world: '+w[0]+'!')}
+ if(i!==lastW)fx(i);
+ lastW=i;
+}
+function worldMap(){
+ const xp=base(),i=wi(xp);
+ let h='<h2>🗺️ Your journey</h2><p>Every point you score takes you further. You have <b>'+xp+' pts</b>.</p>';
+ WORLDS.forEach((w,k)=>{
+  const st=k<i?'done':k===i?'cur':'lock',nx=WORLDS[k+1];
+  h+='<div class="wn '+st+'"><span class="we">'+(k>i?'🔒':w[1])+'</span><div><b>'+w[0]+'</b><small>'+(k<i?'Completed ✓':k===i?(nx?(nx[2]-xp)+' pts to the next world':'You made it!'):'Unlocks at '+w[2]+' pts')+'</small></div>'+(k===i?'<span class="av">🧭</span>':'')+'</div>';
+ });
+ card(h+'<button class="btn g" id="x">Close</button>');
+}
+$('bw').onclick=worldMap;$('wbar').onclick=worldMap;
+wb(0);applyTheme();start(TODAY);
+</script>
+</body>
+</html>
